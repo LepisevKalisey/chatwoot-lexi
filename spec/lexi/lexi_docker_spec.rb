@@ -1,9 +1,9 @@
 require 'rails_helper'
 
 # The LEXI image is built from lexi/docker/Dockerfile: fazer.ai's docker/Dockerfile without the
-# steps that download Chatwoot Enterprise (L-017). Fails when an upstream sync changes the
-# original: port the change to lexi/docker/Dockerfile, then pin the new SHA256 in
-# lexi/docker/upstream.json.
+# steps that download Chatwoot Enterprise (L-017); the stand from .devcontainer/lexi/Dockerfile,
+# which follows .devcontainer/Dockerfile. Fails when an upstream sync changes an original: port
+# the change to the LEXI file, then pin the new SHA256 in lexi/docker/upstream.json.
 RSpec.describe Lexi do
   describe 'Docker image' do
     # Instructions only: the header comment names what was taken out
