@@ -8,15 +8,24 @@ require 'administrate/field/base'
 # the other flags the form does not show (Chatwoot-internal and deprecated ones) are carried in
 # hidden inputs while enabled, instead of being switched off.
 class Lexi::AccountFeatureFlagsField < Administrate::Field::Base
-  # [[name, display_name, enabled], ...], regular features first, then premium ones
+  # [[name, display_name, enabled], ...]: regular features, premium ones, then LEXI's (L-018)
   def features
-    SuperAdmin::AccountFeaturesHelper.partition_features(data).reduce(:merge).map do |(name, display_name), enabled|
-      [name, display_name || Lexi::Account::FEATURES[name], enabled]
+    core = SuperAdmin::AccountFeaturesHelper.partition_features(data).reduce(:merge).map do |(name, display_name), enabled|
+      [name, display_name, enabled]
     end
+    core + lexi_features
   end
 
   def hidden_enabled_features
     shown = features.map(&:first)
     data.select { |name, enabled| enabled && shown.exclude?(name) }.keys
+  end
+
+  private
+
+  def lexi_features
+    return [] unless resource.respond_to?(:lexi_features)
+
+    resource.lexi_features.map { |name, enabled| [name, Lexi::Account::FEATURES[name], enabled] }
   end
 end

@@ -6,10 +6,10 @@ RSpec.describe Account do
   let(:account) { described_class.create!(name: 'LEXI account') }
 
   describe 'internal_chat' do
-    it 'is off for a new account' do
+    it 'is off for a new account and stays out of the core feature list' do
       expect(account.feature_enabled?('internal_chat')).to be(false)
-      expect(account.all_features).to include('internal_chat' => false)
-      expect(account.enabled_features).not_to have_key('internal_chat')
+      expect(account.lexi_features).to eq('internal_chat' => false)
+      expect(account.all_features).not_to have_key('internal_chat')
     end
 
     it 'switches like a core feature flag and stays out of the flag bits' do
@@ -18,7 +18,8 @@ RSpec.describe Account do
       account.enable_features!('internal_chat')
 
       expect(account.reload.feature_enabled?('internal_chat')).to be(true)
-      expect(account.enabled_features).to include('internal_chat' => true)
+      expect(account.lexi_features).to eq('internal_chat' => true)
+      expect(account.enabled_features).not_to have_key('internal_chat')
       expect(account.slice(*Featurable::FEATURE_FLAG_COLUMNS)).to eq(flags_before)
 
       account.disable_features!('internal_chat')

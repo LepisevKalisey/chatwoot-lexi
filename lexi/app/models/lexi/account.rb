@@ -1,10 +1,11 @@
 # frozen_string_literal: true
 
-# Account features that LEXI adds on top of config/features.yml (L-018). They behave like
-# the other feature flags: in all_features and the account payload, in the super admin
-# checkboxes, with feature_<name>? and feature_<name>=. They are kept in accounts.settings,
-# not in a flag bit: a bit is a position in config/features.yml, so a LEXI flag there would
-# take the place of the next flag upstream adds.
+# Account features that LEXI adds on top of config/features.yml (L-018). They work like the
+# other feature flags through feature_enabled?, enable_features!, disable_features! and the super
+# admin checkboxes (selected_feature_flags=), but stay out of all_features, so the core's feature
+# lists and the account payload are what upstream expects (L-020). They are kept in
+# accounts.settings, not in a flag bit: a bit is a position in config/features.yml, so a LEXI
+# flag there would take the place of the next flag upstream adds.
 #
 # internal_chat — fazer.ai's internal chat, off until a super admin switches it on; while it is
 # off, Lexi::FeatureAccess grants nobody `internal_chat.access`.
@@ -21,8 +22,8 @@ module Lexi::Account
     end
   end
 
-  def all_features
-    super.merge(FEATURES.keys.index_with { |name| feature_enabled?(name) })
+  def lexi_features
+    FEATURES.keys.index_with { |name| feature_enabled?(name) }
   end
 
   # Like the core setter, the chosen list replaces every flag, LEXI's included.
