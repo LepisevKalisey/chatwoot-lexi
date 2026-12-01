@@ -3,7 +3,7 @@ require 'rails_helper'
 # LEXI account features kept in accounts.settings (L-018). Created without the factory, which
 # switches the internal chat on for fazer.ai's specs (spec/factories/lexi_account_features.rb).
 RSpec.describe Account do
-  let(:account) { Account.create!(name: 'LEXI account') }
+  let(:account) { described_class.create!(name: 'LEXI account') }
 
   describe 'internal_chat' do
     it 'is off for a new account' do
