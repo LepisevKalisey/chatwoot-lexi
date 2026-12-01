@@ -87,6 +87,8 @@ See changes for each version in the [release notes](https://fazer.ai/chatwoot-re
 
 Explore the [Pro Kanban](https://fazer.ai/kanban) and activate your license at [app.fazer.ai](https://app.fazer.ai). A Chatwoot fazer.ai Pro license is included at no extra charge with a Pro subscription to the [Comunidade Lucas Moreira](https://www.lucasmoreira.ai).
 
+A Chatwoot fazer.ai Pro license covers one installation (one domain), with no user limit, and applies to all accounts within that installation. You can serve your own clients through accounts in your installation, including giving them access to the dashboard. Each separate installation needs its own license; see the [terms of use](https://fazer.ai/termos-kanban).
+
 ### Chatwoot Enterprise
 
 fazer.ai licenses do not include Chatwoot Enterprise features. SSO and Captain, along with audit logs and custom roles, are licensed by Chatwoot Inc.
@@ -96,6 +98,8 @@ To use these features with the fork, purchase a license from Chatwoot Inc. and s
 With `CW_EDITION=ee`, the container downloads at boot the `enterprise/` directory from the official Chatwoot tag that matches the image version, checks its contents against the hash pinned at build time, and keeps a copy in `storage/.cw-enterprise`. The first boot of each version needs access to `codeload.github.com`, and later boots use the stored copy. If the download or the check fails, the container does not start and the log says why; the tuning variables are described in `docker/entrypoints/helpers/enterprise.sh`.
 
 With `CW_EDITION=ee`, the Enterprise code runs exactly as Chatwoot Inc. publishes it for that version, without any modifications or patches from the fork. The fork's super admin “Branding” page is only available without Enterprise; with Enterprise enabled, branding follows its own rules: customization is a premium feature, and the community plan resets the branding keys to their defaults. See [CUSTOM_BRANDING.md](CUSTOM_BRANDING.md) for details.
+
+This applies to the Docker image. In an installation run from source, the checkout's `enterprise/` directory is loaded whenever it exists, with or without `CW_EDITION`; to run the Community edition, remove the directory.
 
 ## Install
 

@@ -6,12 +6,26 @@
 #
 # Adding a language means adding fazer_ai.<locale>.yml. Nothing else changes.
 pt_BR:
+  whatsapp_catalog:
+    price: '%{unit} %{number}'
+    separator: ','
+    delimiter: '.'
+    product_unreadable: Mensagem com um produto do catálogo. Veja no WhatsApp.
+    order_title: Pedido %{id}
+    item_count:
+      one: 1 item
+      other: '%{count} itens'
+    estimated_total: '%{total} (total estimado)'
   internal_chat:
     default_category_name: Canais
     default_channel_name: Geral
     messages:
       deleted: Esta mensagem foi excluída
   errors:
+    attachments:
+      video_note:
+        with_text: O vídeo recado não leva texto. Envie o texto numa mensagem separada.
+        not_alone: O vídeo recado vai sozinho. Envie os outros arquivos em mensagens separadas.
     articles:
       invalid_sort: Ordenação de artigos desconhecida. Use updated_at, created_at, title ou views, com - na frente para ordem decrescente.
     request:
@@ -182,6 +196,14 @@ pt_BR:
       avg_customer_waiting_time: Tempo médio de espera do cliente
       resolution_count: Contagem de Resolução
   super_admin:
+    instance_status:
+      whatsapp_connector:
+        label: 'Conector do WhatsApp (nativo)'
+        running: 'rodando'
+        not_running: 'parado'
+        unreachable: 'não foi possível ler: %{error}'
+        instance: 'Conector do WhatsApp %{id}'
+        start_error: 'Erro ao iniciar o conector do WhatsApp (%{instance})'
     accounts:
       agent_restrictions: 'Restrições de agente'
       agent_restrictions_hint: 'Salvas junto com o formulário acima.'
@@ -192,6 +214,8 @@ pt_BR:
     app_configs:
       branding:
         invalid_color: 'A cor da marca precisa ser uma cor hexadecimal, como #1f93ff.'
+      general:
+        invalid_message_search_min_query_length: 'O tamanho mínimo do termo na busca de mensagens precisa ser um número inteiro, 0 ou maior.'
       fields:
         INSTALLATION_NAME:
           title: 'Nome da instalação'
