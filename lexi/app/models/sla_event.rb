@@ -7,7 +7,7 @@ class SlaEvent < ApplicationRecord
   belongs_to :sla_policy
   belongs_to :applied_sla
 
-  enum event_type: { frt: 0, nrt: 1, rt: 2 }
+  enum :event_type, { frt: 0, nrt: 1, rt: 2 }
 
   NOTIFICATION_TYPES = {
     'frt' => 'sla_missed_first_response',

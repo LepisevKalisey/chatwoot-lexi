@@ -6,7 +6,7 @@ class AppliedSla < ApplicationRecord
   belongs_to :conversation
   has_many :sla_events, dependent: :destroy
 
-  enum sla_status: { active: 0, hit: 1, missed: 2, active_with_misses: 3 }
+  enum :sla_status, { active: 0, hit: 1, missed: 2, active_with_misses: 3 }
 
   BREACHED_STATUSES = %w[missed active_with_misses].freeze
 
