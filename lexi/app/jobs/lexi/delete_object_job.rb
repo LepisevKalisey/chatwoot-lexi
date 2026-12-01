@@ -16,6 +16,18 @@ module Lexi::DeleteObjectJob
 
   private
 
+  # An SLA policy can sit on many conversations: they are unlinked in batches and its applied SLAs
+  # destroyed before the policy goes, so destroy! does not load them all. If unlinking fails, the
+  # applied SLAs and the policy stay.
+  def purge_heavy_associations(object)
+    return super unless object.is_a?(::SlaPolicy)
+
+    object.conversations.in_batches(of: self.class::BATCH_SIZE) do |batch|
+      batch.update_all(sla_policy_id: nil) # rubocop:disable Rails/SkipsModelValidations
+    end
+    batch_destroy(object.applied_slas)
+  end
+
   def deleted_attributes(object)
     return object.attributes.slice(*CONVERSATION_ATTRIBUTES) if object.is_a?(::Conversation)
 

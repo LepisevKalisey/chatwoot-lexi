@@ -46,6 +46,12 @@
     "COMMANDS": {
       "PIN_CONVERSATION": "Закрепить диалог",
       "UNPIN_CONVERSATION": "Открепить диалог"
+    },
+    "FOOTER": {
+      "SELECT": "выбрать",
+      "NAVIGATE": "перейти",
+      "CLOSE": "закрыть",
+      "PARENT": "на уровень выше"
     }
   }
 }

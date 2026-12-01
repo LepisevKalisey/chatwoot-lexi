@@ -6,7 +6,8 @@
 # not in a flag bit: a bit is a position in config/features.yml, so a LEXI flag there would
 # take the place of the next flag upstream adds.
 #
-# internal_chat — fazer.ai's internal chat, off until a super admin switches it on.
+# internal_chat — fazer.ai's internal chat, off until a super admin switches it on; while it is
+# off, Lexi::FeatureAccess grants nobody `internal_chat.access`.
 module Lexi::Account
   FEATURES = { 'internal_chat' => 'Internal Chat' }.freeze
 

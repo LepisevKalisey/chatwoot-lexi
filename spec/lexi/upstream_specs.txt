@@ -51,7 +51,7 @@ spec/enterprise/jobs/enterprise/audit_log_session_ip_lookup_job_spec.rb
 spec/enterprise/jobs/enterprise/audit_log_ip_location_backfill_job_spec.rb
 spec/enterprise/jobs/enterprise/delete_object_job_spec.rb
 # the audit log groups of the inbox spec
-spec/enterprise/models/inbox_spec.rb:160:199:239:335:359
+spec/enterprise/models/inbox_spec.rb:265:304:344:440:464
 spec/enterprise/models/inbox_member_spec.rb
 spec/enterprise/models/team_spec.rb
 spec/enterprise/models/team_member_spec.rb

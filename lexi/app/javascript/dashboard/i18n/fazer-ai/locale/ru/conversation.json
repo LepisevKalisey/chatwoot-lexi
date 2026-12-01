@@ -111,7 +111,32 @@
         }
       }
     },
-    "WHATSAPP_NUMBER_MISSING_BANNER": "При проверке {date} у этого номера не было WhatsApp. Сообщения на него не доставляются."
+    "WHATSAPP_NUMBER_MISSING_BANNER": "При проверке {date} у этого номера не было WhatsApp. Сообщения на него не доставляются.",
+    "HISTORY_MEDIA": {
+      "PENDING": "Этот файл из импортированной истории ещё не загружен.",
+      "DOWNLOAD": "Загрузить файл",
+      "REQUESTED": "Загрузка запрошена. Файл появится здесь, когда придёт.",
+      "ERROR": "Не удалось запросить загрузку. Попробуйте ещё раз.",
+      "UNAVAILABLE": "Этого файла больше нет в WhatsApp.",
+      "DOWNLOAD_ALL": "Загрузить файлы истории",
+      "DOWNLOAD_ALL_REQUESTED": "Загружаем файлы истории этого диалога. Они будут появляться по мере загрузки.",
+      "DOWNLOAD_ALL_ERROR": "Не удалось запросить файлы истории. Попробуйте ещё раз."
+    },
+    "CATALOG": {
+      "PRODUCT_LABEL": "Товар из каталога",
+      "PRODUCT_UNREADABLE": "Сообщение с товаром из каталога. Откройте его в WhatsApp.",
+      "VIEW": "Открыть",
+      "ORDER_LABEL": "Заказ",
+      "ITEM_COUNT": "{count} товар | {count} товаров",
+      "ESTIMATED_TOTAL": "{total} (примерная сумма)",
+      "VIEW_ORDER": "Открыть заказ",
+      "HIDE_ORDER": "Скрыть товары",
+      "QUANTITY": "Количество: {quantity}",
+      "QUANTITY_PRICE": "Количество: {quantity} · {price}"
+    },
+    "RICH": {
+      "VIEW_OPTIONS": "Показать варианты"
+    }
   },
   "CONVERSATION_SIDEBAR": {
     "ACCORDION": {

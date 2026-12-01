@@ -9,6 +9,7 @@ RSpec.describe Lexi do
       %w[Conversation Lexi::Concerns::Conversation],
       %w[Account Lexi::Concerns::Account],
       %w[Account Lexi::Account],
+      %w[FeatureAccess Lexi::FeatureAccess],
       %w[AccountUser Lexi::AccountUser],
       %w[AccountUser Lexi::Concerns::AccountUser],
       %w[Conversations::EventDataPresenter Lexi::Conversations::EventDataPresenter],
