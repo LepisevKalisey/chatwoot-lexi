@@ -1,8 +1,9 @@
 require 'rails_helper'
 
-# fazer.ai's internal chat API answers only while the LEXI account feature is on (L-018).
+# fazer.ai's internal chat API answers only while the LEXI account feature is on (L-018, L-020).
+# The account is created without the factory, so the feature has its real default: off.
 describe 'LEXI internal chat access', type: :request do
-  let(:account) { create(:account) }
+  let(:account) { Account.create!(name: 'LEXI account') }
   let(:administrator) { create(:user, account: account, role: :administrator) }
 
   it 'refuses the internal chat API while the account feature is off' do

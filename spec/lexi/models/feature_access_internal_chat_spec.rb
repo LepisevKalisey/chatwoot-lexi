@@ -1,10 +1,11 @@
 require 'rails_helper'
 
-# fazer.ai's internal chat capability needs the LEXI account feature internal_chat (L-018).
+# fazer.ai's internal chat capability needs the LEXI account feature internal_chat (L-018, L-020).
+# The account is created without the factory, so the feature has its real default: off.
 RSpec.describe FeatureAccess do
   subject(:access) { described_class.new(account) }
 
-  let(:account) { create(:account) }
+  let(:account) { Account.create!(name: 'LEXI account') }
   let(:administrator) { create(:user, account: account, role: :administrator) }
   let(:agent) { create(:user, account: account, role: :agent) }
   let(:administrator_membership) { administrator.account_users.find_by(account: account) }
