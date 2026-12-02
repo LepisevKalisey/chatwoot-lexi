@@ -54,11 +54,11 @@ fazer.ai добавил или изменил строки интерфейса 
 ## 4. Выпустить образ
 
 ```bash
-gh release create vX.Y.Z-lexi.1 --repo LepisevKalisey/lexi --target main \
+gh release create vX.Y.Z-lexi.1 --repo LepisevKalisey/chatwoot-lexi --target main \
   --title "LEXI vX.Y.Z-lexi.1" --notes "Основа: vX.Y.Z-fazer-ai.N. Изменения LEXI: …"
 ```
 
-`lexi-release.yml` собирает `ghcr.io/lepisevkalisey/lexi:vX.Y.Z-lexi.1` и `latest`. Номер после `lexi.` растёт с каждым релизом LEXI на той же версии Chatwoot.
+`lexi-release.yml` собирает `ghcr.io/lepisevkalisey/chatwoot-lexi:vX.Y.Z-lexi.1` и `latest`. Номер после `lexi.` растёт с каждым релизом LEXI на той же версии Chatwoot.
 
 ## 5. Обновить установки проектов
 

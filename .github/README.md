@@ -21,7 +21,7 @@ Captain (ИИ-ассистент Chatwoot) LEXI не повторяет. ИИ п
 
 ## Установка
 
-Образ: `ghcr.io/lepisevkalisey/lexi:<версия>`, например `v4.18.0-lexi.1`. Стек тот же, что у Chatwoot: Rails, Sidekiq, PostgreSQL с pgvector, Redis. Переход с официального Chatwoot или с fazer.ai — заменой образа, если версия LEXI не старше установленной. Перед заменой сделайте резервную копию базы.
+Образ: `ghcr.io/lepisevkalisey/chatwoot-lexi:<версия>`, например `v4.18.0-lexi.1`. Стек тот же, что у Chatwoot: Rails, Sidekiq, PostgreSQL с pgvector, Redis. Переход с официального Chatwoot или с fazer.ai — заменой образа, если версия LEXI не старше установленной. Перед заменой сделайте резервную копию базы.
 
 Функции включаются для каждого аккаунта в супер-админке: **Accounts → аккаунт → Edit → Функции**.
 

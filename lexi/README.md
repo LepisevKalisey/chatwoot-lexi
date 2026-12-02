@@ -13,8 +13,8 @@ LEXI — расширение поверх Chatwoot fazer.ai. Весь код LE
 ## Клонирование
 
 ```bash
-git clone --filter=blob:none --no-checkout https://github.com/LepisevKalisey/lexi.git
-cd lexi
+git clone --filter=blob:none --no-checkout https://github.com/LepisevKalisey/chatwoot-lexi.git
+cd chatwoot-lexi
 git config core.autocrlf false
 git sparse-checkout init --no-cone
 printf '/*\n!/enterprise/\n!/spec/enterprise/\n' > .git/info/sparse-checkout
@@ -29,7 +29,7 @@ git remote add chatwoot https://github.com/chatwoot/chatwoot.git
 ## Стенд в GitHub Codespaces (L-014)
 
 ```bash
-gh codespace create -R LepisevKalisey/lexi -b main -m standardLinux32gb \
+gh codespace create -R LepisevKalisey/chatwoot-lexi -b main -m standardLinux32gb \
   --devcontainer-path .devcontainer/lexi/devcontainer.json
 gh codespace ssh -c <имя> -- -N -L 3000:127.0.0.1:3000   # сайт стенда — http://localhost:3000
 ```
@@ -124,7 +124,7 @@ spec/lexi/upstream_specs.txt  тесты upstream, которые LEXI обяз�
 
 - `lexi-ci.yml` — на любой пуш: clean-room, Rubocop по файлам LEXI, `rspec spec/lexi`.
 - `run_foss_spec.yml` (fazer.ai) — полный набор тестов Chatwoot без `enterprise/` на каждый пуш в `main`.
-- `lexi-release.yml` — образ `ghcr.io/lepisevkalisey/lexi:<тег>` для amd64 и arm64 при публикации релиза, например `v4.18.0-lexi.1`. Ручной запуск из ветки собирает пробный образ с тегом по имени ветки, `latest` не трогает.
+- `lexi-release.yml` — образ `ghcr.io/lepisevkalisey/chatwoot-lexi:<тег>` для amd64 и arm64 при публикации релиза, например `v4.18.0-lexi.1`. Ручной запуск из ветки собирает пробный образ с тегом по имени ветки, `latest` не трогает.
 - Образ собирается из `lexi/docker/Dockerfile` (L-017): это `docker/Dockerfile` fazer.ai без скачивания `enterprise/`. С `CW_EDITION=ee` контейнер LEXI не стартует. Хеш оригинала, с которым сверен файл, — в `lexi/docker/upstream.json`; изменение оригинала ловит `spec/lexi/lexi_docker_spec.rb`.
 - В описании релиза указывать основу: тег fazer.ai, например `v4.18.0-fazer-ai.125`.
 
