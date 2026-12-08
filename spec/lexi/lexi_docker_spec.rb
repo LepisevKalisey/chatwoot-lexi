@@ -2,8 +2,9 @@ require 'rails_helper'
 
 # The LEXI image is built from lexi/docker/Dockerfile: fazer.ai's docker/Dockerfile without the
 # steps that download Chatwoot Enterprise (L-017); the stand from .devcontainer/lexi/Dockerfile,
-# which follows .devcontainer/Dockerfile. Fails when an upstream sync changes an original: port
-# the change to the LEXI file, then pin the new SHA256 in lexi/docker/upstream.json.
+# which follows .devcontainer/Dockerfile; Coolify installs from lexi/docker/docker-compose.coolify.yaml,
+# which follows docker-compose.coolify.yaml (L-022). Fails when an upstream sync changes an
+# original: port the change to the LEXI file, then pin the new SHA256 in lexi/docker/upstream.json.
 RSpec.describe Lexi do
   describe 'Docker image' do
     # Instructions only: the header comment names what was taken out
@@ -26,6 +27,14 @@ RSpec.describe Lexi do
 
       expect(workflow).to include('file: lexi/docker/Dockerfile')
       expect(workflow).to include('rm -rf enterprise spec/enterprise')
+    end
+
+    it 'is what the Coolify compose runs, with no Enterprise edition' do
+      compose = YAML.safe_load(Rails.root.join('lexi/docker/docker-compose.coolify.yaml').read)
+      chatwoot = compose['services'].values_at('rails', 'sidekiq')
+
+      expect(chatwoot.pluck('image')).to all(start_with('ghcr.io/lepisevkalisey/'))
+      expect(chatwoot.flat_map { |service| service['environment'] }.grep(/\ACW_EDITION=/)).to be_empty
     end
   end
 end

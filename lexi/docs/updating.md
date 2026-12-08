@@ -36,7 +36,7 @@ git diff $OLD $NEW -G'prepend_mod_with|include_mod_with|extend_mod_with' --stat 
 
 Изменился API-клиент или экран — поправить бэкенд LEXI под новый контракт в той же ветке.
 
-Изменился `docker/Dockerfile` — упадёт `lexi_docker_spec`. Перенести изменение в `lexi/docker/Dockerfile`, кроме шагов, которые скачивают или подключают `enterprise/` (L-017), и записать новый хеш оригинала в `lexi/docker/upstream.json`.
+Изменился `docker/Dockerfile` — упадёт `lexi_docker_spec`. Перенести изменение в `lexi/docker/Dockerfile`, кроме шагов, которые скачивают или подключают `enterprise/` (L-017), и записать новый хеш оригинала в `lexi/docker/upstream.json`. Так же с `docker-compose.coolify.yaml`: изменение переносится в `lexi/docker/docker-compose.coolify.yaml`, образ и язык там остаются наши (L-022).
 
 Изменились тесты upstream из `spec/lexi/upstream_specs.txt` — посмотреть, что они теперь требуют, и проверить записи `path:LINE`: если upstream вставил примеры выше, номера строк сдвинулись. Какая группа стоит за номером, написано в комментарии манифеста.
 
@@ -58,7 +58,7 @@ gh release create vX.Y.Z-lexi.1 --repo LepisevKalisey/chatwoot-lexi --target mai
   --title "LEXI vX.Y.Z-lexi.1" --notes "Основа: vX.Y.Z-fazer-ai.N. Изменения LEXI: …"
 ```
 
-`lexi-release.yml` собирает `ghcr.io/lepisevkalisey/chatwoot-lexi:vX.Y.Z-lexi.1` и `latest`. Номер после `lexi.` растёт с каждым релизом LEXI на той же версии Chatwoot.
+`lexi-release.yml` собирает `ghcr.io/lepisevkalisey/chatwoot-lexi:vX.Y.Z-lexi.1` и `latest`. Номер после `lexi.` растёт с каждым релизом LEXI на той же версии Chatwoot. Тег релиза поставить обоим образам в `lexi/docker/docker-compose.coolify.yaml`.
 
 ## 5. Обновить установки проектов
 

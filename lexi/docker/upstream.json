@@ -1,4 +1,5 @@
 {
   "docker/Dockerfile": "582361c6556478b53963491a91230f50e57ab2c09457ac387524b5e95e03e71b",
-  ".devcontainer/Dockerfile": "20d2a0679c1f917a81bf701994329d42519caa2d7ef745f00e4f6ccc5725494c"
+  ".devcontainer/Dockerfile": "20d2a0679c1f917a81bf701994329d42519caa2d7ef745f00e4f6ccc5725494c",
+  "docker-compose.coolify.yaml": "c2f7669d2d7c37f23f6cbb7be322b3ccef71f3a9748987ed0bbfb44bf1130b15"
 }
