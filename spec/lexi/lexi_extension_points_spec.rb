@@ -14,6 +14,7 @@ RSpec.describe Lexi do
       %w[AccountUser Lexi::Concerns::AccountUser],
       %w[Conversations::EventDataPresenter Lexi::Conversations::EventDataPresenter],
       %w[Conversations::PermissionFilterService Lexi::Conversations::PermissionFilterService],
+      %w[NotificationFinder Lexi::NotificationFinder],
       %w[ActionService Lexi::ActionService],
       %w[AutomationRule Lexi::AutomationRule],
       %w[TriggerScheduledItemsJob Lexi::TriggerScheduledItemsJob],
