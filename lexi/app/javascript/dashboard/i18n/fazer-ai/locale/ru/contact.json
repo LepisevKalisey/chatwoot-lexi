@@ -33,7 +33,8 @@
     "TAB_CONVERSATION": "Диалог",
     "TAB_GROUP": "Группа",
     "FORM": {
-      "WHATSAPP_NUMBER_MISSING": "У этого номера нет WhatsApp. Сообщения не будут доставлены."
+      "WHATSAPP_NUMBER_MISSING": "У этого номера нет WhatsApp. Сообщения не будут доставлены.",
+      "FOLLOW_UP_FAILED": "Диалог создан, но часть вложений не отправилась. Откройте его, чтобы отправить их ещё раз."
     }
   },
   "CONTACT_PANEL": {

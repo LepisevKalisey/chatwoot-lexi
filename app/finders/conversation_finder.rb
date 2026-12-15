@@ -15,8 +15,7 @@ class ConversationFinder
 
   def initialize(current_user, params)
     @current_user = current_user
-    @current_account = current_user.account
-    @is_admin = current_account.account_users.find_by(user_id: current_user.id)&.administrator?
+    @current_account = Current.account
     @params = params
   end
 
@@ -74,7 +73,6 @@ class ConversationFinder
   private
 
   def set_up
-    set_inboxes
     set_team
     set_assignee_type
 
@@ -85,14 +83,6 @@ class ConversationFinder
     filter_by_labels
     filter_by_query
     filter_by_source_id
-  end
-
-  def set_inboxes
-    @inbox_ids = if params[:inbox_id]
-                   @current_user.assigned_inboxes.where(id: params[:inbox_id])
-                 else
-                   @current_user.assigned_inboxes.pluck(:id)
-                 end
   end
 
   def set_assignee_type
@@ -108,7 +98,8 @@ class ConversationFinder
 
     return unless params[:inbox_id]
 
-    @conversations = @conversations.where(inbox_id: @inbox_ids)
+    inbox_ids = @current_user.assigned_inboxes.where(id: params[:inbox_id]).pluck(:id)
+    @conversations = @conversations.where(inbox_id: inbox_ids)
   end
 
   def find_all_conversations
@@ -159,9 +150,10 @@ class ConversationFinder
     return unless params[:q]
 
     allowed_message_types = [Message.message_types[:incoming], Message.message_types[:outgoing]]
-    @conversations = conversations.joins(:messages).where('messages.content ILIKE :search', search: "%#{params[:q]}%")
+    matches = Message.content_search_sql('ILIKE :search', account_id: current_account.id)
+    @conversations = conversations.joins(:messages).where(matches, search: "%#{params[:q]}%")
                                   .where(messages: { message_type: allowed_message_types }).includes(:messages)
-                                  .where('messages.content ILIKE :search', search: "%#{params[:q]}%")
+                                  .where(matches, search: "%#{params[:q]}%")
                                   .where(messages: { message_type: allowed_message_types })
   end
 
@@ -232,4 +224,5 @@ class ConversationFinder
     end
   end
 end
+ConversationFinder.prepend(ConversationFinder::GroupConsolidation)
 ConversationFinder.prepend_mod_with('ConversationFinder')
