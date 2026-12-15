@@ -7,6 +7,11 @@ class SlaPolicy < ApplicationRecord
 
   validates :name, presence: true
 
+  # Mail templates read the policy as a Liquid drop (SlaPolicyDrop): `sla_policy.name`.
+  def droppables
+    super + %w[SlaPolicy]
+  end
+
   def push_event_data
     {
       id: id,

@@ -15,3 +15,18 @@ ru:
           missed_targets: Нарушенные сроки
           conversation_status: Статус
           link_to_the_conversation: Ссылка на беседу
+  # Письма о нарушенном SLA (L-024): ключи, которые читают шаблоны Chatwoot sla_missed_*.liquid
+  mailer:
+    agent_notifications:
+      sla_missed_first_response:
+        subject: 'Диалог #%{conversation_id}: нарушен срок первого ответа'
+        full_body: 'В диалоге #%{conversation_id} (источник %{inbox_name}) нет первого ответа в срок, заданный политикой SLA «%{sla_policy_name}».'
+        action: Открыть диалог
+      sla_missed_next_response:
+        subject: 'Диалог #%{conversation_id}: нарушен срок следующего ответа'
+        full_body: 'В диалоге #%{conversation_id} (источник %{inbox_name}) клиент не получил ответ в срок, заданный политикой SLA «%{sla_policy_name}».'
+        action: Открыть диалог
+      sla_missed_resolution:
+        subject: 'Диалог #%{conversation_id}: нарушен срок решения'
+        full_body: 'Диалог #%{conversation_id} (источник %{inbox_name}) не решён в срок, заданный политикой SLA «%{sla_policy_name}».'
+        action: Открыть диалог

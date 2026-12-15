@@ -15,6 +15,7 @@ RSpec.describe Lexi do
       %w[Conversations::EventDataPresenter Lexi::Conversations::EventDataPresenter],
       %w[Conversations::PermissionFilterService Lexi::Conversations::PermissionFilterService],
       %w[NotificationFinder Lexi::NotificationFinder],
+      %w[AgentNotifications::ConversationNotificationsMailer Lexi::AgentNotifications::ConversationNotificationsMailer],
       %w[ActionService Lexi::ActionService],
       %w[AutomationRule Lexi::AutomationRule],
       %w[TriggerScheduledItemsJob Lexi::TriggerScheduledItemsJob],

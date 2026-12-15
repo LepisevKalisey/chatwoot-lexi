@@ -15,3 +15,18 @@ en:
           missed_targets: Missed targets
           conversation_status: Status
           link_to_the_conversation: Link to the conversation
+  # Mails about a missed SLA target (L-024): the keys Chatwoot's sla_missed_*.liquid templates read
+  mailer:
+    agent_notifications:
+      sla_missed_first_response:
+        subject: 'Conversation #%{conversation_id} missed its first response target'
+        full_body: 'Conversation #%{conversation_id} in %{inbox_name} has no first response within the time set by the SLA policy %{sla_policy_name}.'
+        action: Open the conversation
+      sla_missed_next_response:
+        subject: 'Conversation #%{conversation_id} missed its next response target'
+        full_body: 'Conversation #%{conversation_id} in %{inbox_name} has no reply to the customer within the time set by the SLA policy %{sla_policy_name}.'
+        action: Open the conversation
+      sla_missed_resolution:
+        subject: 'Conversation #%{conversation_id} missed its resolution target'
+        full_body: 'Conversation #%{conversation_id} in %{inbox_name} is not resolved within the time set by the SLA policy %{sla_policy_name}.'
+        action: Open the conversation
