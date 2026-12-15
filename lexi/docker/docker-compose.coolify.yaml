@@ -10,7 +10,7 @@ version: '3'
 
 services:
   rails:
-    image: 'ghcr.io/lepisevkalisey/chatwoot-lexi:chore-sync-v4.20.3-fazer-ai.164'
+    image: 'ghcr.io/lepisevkalisey/chatwoot-lexi:v4.20.3-lexi.1'
     pull_policy: always
     volumes:
       - 'storage:/app/storage'
@@ -64,7 +64,7 @@ services:
       retries: 10
 
   sidekiq:
-    image: 'ghcr.io/lepisevkalisey/chatwoot-lexi:chore-sync-v4.20.3-fazer-ai.164'
+    image: 'ghcr.io/lepisevkalisey/chatwoot-lexi:v4.20.3-lexi.1'
     pull_policy: always
     volumes:
       - 'storage:/app/storage'
