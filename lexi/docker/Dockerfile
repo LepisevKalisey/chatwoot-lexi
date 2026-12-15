@@ -9,7 +9,7 @@
 FROM node:24.22.1-alpine as node
 # The WhatsApp connector Sidekiq runs unless WHATSAPP_CONNECTOR_ENABLED=false (see
 # docker/entrypoints/helpers/whatsapp_connector.rb). Pinned, and moved by Dependabot.
-FROM ghcr.io/fazer-ai/whatsapp-connector:1.2.0 AS whatsapp-connector
+FROM ghcr.io/fazer-ai/whatsapp-connector:1.3.0 AS whatsapp-connector
 # npm and corepack are only needed to build assets and to install pnpm in
 # non-production images; production only runs the node binary
 FROM node AS node-modules
